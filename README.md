@@ -6,6 +6,50 @@ https://github.com/PRINCE-ryan/dcit201-assignment1-java--22455191-.git
 
 QUESTION 1:
 
+EXPECTED OUTPUT:
+
+========== MOMO WALLET TESTING ==========
+
+1. Valid Deposit:
+Successful deposit
+
+2. Invalid Deposit:
+Deposit failed: Invalid amount
+
+3. Withdrawal with Wrong PIN:
+Withdrawal failed: Incorrect PIN
+
+4. Successful Withdrawal:
+Successful withdrawal
+
+5. Transfer Between Wallets:
+Transfer successful
+
+6. Withdrawal Larger Than Balance:
+Withdrawal failed: Insufficient balance
+
+7. Daily Withdrawal Limit:
+Withdrawal failed: Daily limit exceeded
+
+8. Change PIN:
+PIN changed successfully
+
+Testing New PIN:
+New PIN works correctly
+
+9. Invalid Phone Number:
+Error caught: Phone number must be 10 digits starting with 0
+
+========== FINAL WALLET DETAILS ==========
+
+Ama Mensah (024****567): GHS 3600.00
+Kwame Boateng (055****543): GHS 1500.00
+
+========== TRANSACTION COUNTS ==========
+
+Ama's transactions: 4
+Kwame's transactions: 1
+
 1. Why There Is No setBalance() Method
 The MoMoWallet class does not have a setBalance() method because the wallet balance should not be changed directly by users or other classes.
 
@@ -29,6 +73,22 @@ If the balance variable were public, any other class could access and modify it 
 
 
 QUESTION 2:
+
+========== TRANSPORT FARE SYSTEM ==========
+
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Accra
+Fare for 20 km: GHS 21.00
+
+Reg: GT-5678-24 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+
+Reg: AS-2345-24 | Capacity: 50 | Company: STC
+Fare for 20 km: GHS 50.00
+
+Reg: VIP-7890-24 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Available
+Fare for 20 km: GHS 120.00
+
+========== END OF REPORT ==========
 
 1. Class Hierarchy Diagram
 
@@ -269,3 +329,172 @@ The payroll system reduces code duplication and allows different employee types 
 
 It also demonstrates how polymorphism makes Java programs easier to maintain, extend and manage.
 
+
+Question 4:
+
+EXPEXTED OUTPUT:
+
+========== NOTIFICATION SERVICE ==========
+
+========== SENDING NOTIFICATIONS ==========
+
+Channel: SMS | Recipient: 0241234567 |
+Message: Your examination results ... | Cost: GHS 0.05
+
+Channel: SMS | Recipient: 0559876543 |
+Message: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA... | Cost: GHS 0.10
+
+Channel: Email | Recipient: student@gmail.com |
+Message: Your registration has been ... | Cost: GHS 0.00
+
+Channel: Push Notification | Recipient: tok_123456789 |
+Message: You have a new announcement ... | Cost: GHS 0.00
+
+Notification failed: Invalid recipient - studentgmail.com
+
+========== TOTAL NOTIFICATION COST ==========
+
+Total Cost: GHS 0.15
+
+========== SCHEDULING NOTIFICATIONS ==========
+
+SMS scheduled for 0241234567 at 2026-12-28 09:00
+SMS scheduled for 0559876543 at 2026-12-28 09:00
+Email scheduled for student@gmail.com at 2026-12-28 09:00
+
+========== END OF REPORT ==========
+
+
+
+Question 4: Abstraction – Student Notification Service
+1. Project Description
+
+This project implements a student notification service using Java abstraction and interfaces.
+
+The system sends notifications through three different channels:
+
+SMS notifications
+Email notifications
+Push notifications
+
+The program uses an abstract Notification class to define the common behaviour of all notification types.
+
+2. Class Hierarchy Diagram
+text
+                 Notification (Abstract)
+                         |
+            ---------------------------
+            |            |            |
+       SmsNotification  EmailNotification  PushNotification
+            |            |
+            |            |
+       Schedulable    Schedulable
+        (Interface)   (Interface)
+
+Explanation
+Notification is the abstract parent class containing the recipient, message and common notification methods.
+SmsNotification extends Notification and implements Schedulable.
+EmailNotification extends Notification and implements Schedulable.
+PushNotification extends Notification but does not implement Schedulable.
+Schedulable is an interface that defines the scheduling behaviour.
+3. Attempting to Create an Object of Notification
+
+I attempted to create an object directly from the Notification abstract class inside the main method.
+
+The code used was:
+
+java
+Notification notification = new Notification(
+    "0241234567",
+    "Your examination results are ready."
+);
+
+Compiler Error
+
+The Java compiler produces an error similar to:
+
+text
+Notification.java: error: Notification is abstract;
+cannot be instantiated
+
+Notification notification = new Notification(
+                            ^
+1 error
+
+Explanation
+
+The error occurs because Notification is declared as an abstract class using the abstract keyword.
+
+In Java, abstract classes cannot be instantiated directly.
+
+An abstract class can contain abstract methods that do not have implementations. Subclasses must provide implementations for these methods.
+
+In this project, Notification contains three abstract methods:
+
+getChannel()
+isValidRecipient()
+getCost()
+
+The subclasses provide their own implementations of these methods.
+
+Therefore, objects should be created from SmsNotification, EmailNotification or PushNotification instead of directly creating a Notification object.
+
+4. Why Notification Is an Abstract Class
+
+Notification is an abstract class because all notification types share common properties and behaviour.
+
+These include:
+
+Recipient
+Message
+getRecipient()
+getMessage()
+send()
+
+However, different notification channels have different ways of validating recipients, calculating costs and identifying their channels.
+
+For example:
+
+SMS charges GHS 0.05 for every 160 characters or part thereof.
+Email notifications are free.
+Push notifications are also free.
+
+An abstract class allows the common code to be written once while requiring each subclass to implement its own specific behaviour.
+
+5. Why Schedulable Is an Interface
+
+Schedulable is an interface because scheduling is a behaviour that can be provided by different types of notifications.
+
+It declares the method:
+
+java
+String schedule(String dateTime);
+
+
+Both SmsNotification and EmailNotification implement this interface because they support scheduling.
+
+PushNotification does not implement Schedulable because it is not required to support scheduling.
+
+An interface allows classes to implement a common behaviour without forcing every notification type to support it.
+
+6. Difference Between an Abstract Class and an Interface
+Abstract Class	Interface
+Can contain instance variables.	Primarily defines a contract for behaviour.
+Can have constructors.	Does not have normal constructors.
+Can contain abstract and implemented methods.	Can declare abstract methods and also provide default or static methods.
+A class extends an abstract class.	A class implements an interface.
+Used for shared state and behaviour.	Used to define common capabilities.
+7. Conclusion
+
+This project demonstrates abstraction through the Notification abstract class and the Schedulable interface.
+
+The abstract class provides common notification functionality, while the subclasses implement the specific requirements of SMS, email and push notifications.
+
+The interface allows only supported notification types to provide scheduling functionality.
+
+This makes the program easier to maintain, extend and manage because the notification service works with the general Notification type instead of depending on individual notification implementations.
+
+
+
+
+I USED AN AI TOOL TO EXPLAIN CONCEPTS AND ERROR MESSAGES. I also used it to generate a portion of the documentation. 
