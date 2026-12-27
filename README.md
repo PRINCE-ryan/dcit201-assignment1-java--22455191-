@@ -169,7 +169,7 @@ text
      HourlyEmployee  CommissionEmployee  Intern
 
 Explanation
-Employee is the parent class containing the common employee information.
+Employee is the parent class containing the common employee information
 HourlyEmployee inherits from Employee and calculates pay based on hours worked and overtime.
 CommissionEmployee inherits from Employee and calculates pay using a base salary and commission on sales.
 Intern inherits from Employee and receives a fixed stipend of GHS 1,200.
@@ -268,3 +268,4 @@ Pattern matching using instanceof
 The payroll system reduces code duplication and allows different employee types to be processed using a common parent class.
 
 It also demonstrates how polymorphism makes Java programs easier to maintain, extend and manage.
+

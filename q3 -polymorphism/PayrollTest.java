@@ -27,7 +27,7 @@ public class PayrollTest {
         for (Employee employee : staff) {
 
             System.out.println("\n" + employee);
-            System.out.println("--------------------------------");
+            System.out.println("----------------------------");
         }
 
         // Total payroll
